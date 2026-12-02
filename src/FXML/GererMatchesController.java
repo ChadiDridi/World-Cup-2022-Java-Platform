@@ -8,6 +8,8 @@ import java.util.HashMap;
 
 import java.util.Map;
 import java.util.ArrayList;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import gestioncoupmonde.GestionCoupMonde;
 import java.io.IOException;
 import java.net.URL;
@@ -39,15 +41,15 @@ import javafx.stage.Stage;
 public class GererMatchesController implements Initializable {
 
     @FXML
-    private TextField nbSpectateur;
+    private TextField nombreSpectateurs;
     @FXML
     private TextField dateMatch;
     @FXML
-    private TextField typeSelection;
+    private TextField typeMatch;
     @FXML
     private TextField resultat;
     @FXML
-    private TextField equipesExistant;
+    private TextField equipesParticipants;
     @FXML
     private TextField nomStade;
     @FXML
@@ -102,17 +104,17 @@ public class GererMatchesController implements Initializable {
        res.put(ch1[0],parseInt(ch1[1]));
        res.put(ch2[1],parseInt(ch2[0]));
        
-        String equipeExist=equipesExistant.getText();
-        String typeSelect=typeSelection.getText();
-        int nbSpect=Integer.parseInt(nbSpectateur.getText());
-        String date=dateMatch.getText();
+        String equipeExist=equipesParticipants.getText();
+        String typeSelect=typeMatch.getText();
+        int nbSpect=Integer.parseInt(nombreSpectateurs.getText());
+        LocalDate date=LocalDate.parse(dateMatch.getText().trim());
         Match m= new Match(nomm,res,equipeExist,typeSelect,nbSpect,date);
         tabM.add(m);
         nomStade.setText("");
         resultat.setText("");
-        equipesExistant.setText("");
-        typeSelection.setText("");
-        nbSpectateur.setText("");
+        equipesParticipants.setText("");
+        typeMatch.setText("");
+        nombreSpectateurs.setText("");
         dateMatch.setText("");}
         catch(Exception e){
               Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -134,17 +136,23 @@ public class GererMatchesController implements Initializable {
        res.put(ch1[0],parseInt(ch1[1]));
        res.put(ch2[1],parseInt(ch2[0]));
        
-        String equipeExist=equipesExistant.getText();
-        String typeSelect=typeSelection.getText();
-        int nbSpect=Integer.parseInt(nbSpectateur.getText());
-        String date=dateMatch.getText();
+        String equipeExist=equipesParticipants.getText();
+        String typeSelect=typeMatch.getText();
+        int nbSpect=Integer.parseInt(nombreSpectateurs.getText());
+        LocalDate date;
+        try {
+            date = LocalDate.parse(dateMatch.getText().trim());
+        } catch (DateTimeParseException e) {
+            afficherErreurSaisie();
+            return;
+        }
         
         for( Match m : tabM ){
             if (m.getNomStade().equals(nomm) && m.getDateMatch().equals(date)){
                 m.setResultat(res);
-                m.setEquipesExistant(equipeExist);
-                m.setTypeSelection(typeSelect);
-                m.setNbSpectateur(nbSpect);
+                m.setEquipesParticipants(equipeExist);
+                m.setTypeMatch(typeSelect);
+                m.setNombreSpectateurs(nbSpect);
                 compteur=1;
                   Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setHeaderText("Félicitations");
@@ -163,9 +171,9 @@ public class GererMatchesController implements Initializable {
         
         nomStade.setText("");
         resultat.setText("");
-        equipesExistant.setText("");
-        typeSelection.setText("");
-        nbSpectateur.setText("");
+        equipesParticipants.setText("");
+        typeMatch.setText("");
+        nombreSpectateurs.setText("");
         dateMatch.setText("");
     }
 
@@ -173,7 +181,13 @@ public class GererMatchesController implements Initializable {
     private void supprimerMt(ActionEvent event) {
           int compteur=0;
         String nomm=nomStade.getText();
-        String date=dateMatch.getText();
+        LocalDate date;
+        try {
+            date = LocalDate.parse(dateMatch.getText().trim());
+        } catch (DateTimeParseException e) {
+            afficherErreurSaisie();
+            return;
+        }
          for( int i=0;i<tabM.size();i++ ){
             if (tabM.get(i).getNomStade().equals(nomm) && tabM.get(i).getDateMatch().equals(date)){
                 tabM.remove(i);
@@ -194,10 +208,17 @@ public class GererMatchesController implements Initializable {
         }
         nomStade.setText("");
         resultat.setText("");
-        equipesExistant.setText("");
-        typeSelection.setText("");
-        nbSpectateur.setText("");
+        equipesParticipants.setText("");
+        typeMatch.setText("");
+        nombreSpectateurs.setText("");
         dateMatch.setText(""); 
+    }
+
+    private void afficherErreurSaisie() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setHeaderText("Alert");
+        alert.setContentText("verifier les coordonees du Match à ajouter!");
+        alert.showAndWait();
     }
 
        @FXML
