@@ -20,11 +20,11 @@
                   <Image url="@../images/match.jpeg" />
                </image>
             </ImageView>
-            <TextField fx:id="nbSpectateur" layoutX="15.0" layoutY="273.0" prefHeight="25.0" prefWidth="120.0" promptText="nbSpectateur" />
-            <TextField fx:id="dateMatch" layoutX="15.0" layoutY="315.0" prefHeight="25.0" prefWidth="120.0" promptText="dateMatch" />
-            <TextField fx:id="typeSelection" layoutX="15.0" layoutY="234.0" prefHeight="25.0" prefWidth="120.0" promptText="typeSelection" />
+            <TextField fx:id="nombreSpectateurs" layoutX="15.0" layoutY="273.0" prefHeight="25.0" prefWidth="120.0" promptText="nombreSpectateurs" />
+            <TextField fx:id="dateMatch" layoutX="15.0" layoutY="315.0" prefHeight="25.0" prefWidth="120.0" promptText="Date (yyyy-MM-dd)" />
+            <TextField fx:id="typeMatch" layoutX="15.0" layoutY="234.0" prefHeight="25.0" prefWidth="120.0" promptText="typeMatch" />
             <TextField fx:id="resultat" layoutX="15.0" layoutY="153.0" prefHeight="25.0" prefWidth="120.0" promptText="resultat" />
-            <TextField fx:id="equipesExistant" layoutX="15.0" layoutY="197.0" prefHeight="25.0" prefWidth="120.0" promptText="equipesExistant" />
+            <TextField fx:id="equipesParticipants" layoutX="15.0" layoutY="197.0" prefHeight="25.0" prefWidth="120.0" promptText="equipesParticipants" />
             <TextField fx:id="nomStade" layoutX="15.0" layoutY="113.0" prefHeight="25.0" prefWidth="120.0" promptText="nomStade" />
          </children>
       </Pane>
